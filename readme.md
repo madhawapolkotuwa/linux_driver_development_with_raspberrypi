@@ -1,225 +1,261 @@
-# ✅ Linux Driver Development with Raspberry Pi - Full Tutorial Series Roadmap
+<div align="center">
 
+# Linux Device Driver Development with Raspberry Pi
 
-## SECTION 0 - Introduction & Preparation
+**A hands-on video tutorial series: write real Linux kernel drivers, step by step, on a Raspberry Pi.**
 
-### 1. Introduction to the Series
-* What the series covers
-* Tools, requirements
-* Recommended references (inc. Linux Device Drivers 3rd Edition)
+[![YouTube Playlist](https://img.shields.io/badge/YouTube-Playlist-FF0000?logo=youtube&logoColor=white)](https://youtube.com/playlist?list=PLIvrmKOVsPDEGTTmWruIiLE4WHCQ8o2UZ)
+[![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white)](#-requirements)
+[![OS](https://img.shields.io/badge/OS-Raspberry%20Pi%20OS%2064--bit-A22846)](#-requirements)
+[![Language](https://img.shields.io/badge/Language-C-00599C?logo=c&logoColor=white)](#)
+[![Episodes](https://img.shields.io/badge/Episodes-33%20%2F%2040-brightgreen)](#-tutorial-roadmap)
+[![GitHub stars](https://img.shields.io/github/stars/madhawapolkotuwa/linux_driver_development_with_raspberrypi?style=social)](https://github.com/madhawapolkotuwa/linux_driver_development_with_raspberrypi/stargazers)
 
-### 2. Understanding the Linux Kernel 
-* Kernel architecture
-* User space vs kernel space
+[▶ Watch on YouTube](https://youtube.com/playlist?list=PLIvrmKOVsPDEGTTmWruIiLE4WHCQ8o2UZ) •
+[Roadmap](#-tutorial-roadmap) •
+[Quick Start](#-quick-start) •
+[Requirements](#-requirements) •
+[References](#-references)
 
-### 3. Linux Device Drivers Overview
+</div>
 
+---
 
-## SECTION 1 - Raspberry Pi Setup & Development Environment
+## 📖 About
 
-### [4. Raspberry Pi Setup](/04_raspberry_pi_setup/)
-* Installing Raspberry Pi OS (64-bit)
-* Enabling SSH
-* Installing kernel headers
-* Recommended directory layout
+This repository contains the source code and notes for the **MPCoding _Linux Device Driver Development with Raspberry Pi_** YouTube series.
 
-### [5. First Kernel Module](/05_first_kernel_module/01_hello/)
-* A simple hello.ko
-* Makefile
-* insmod, rmmod, modinfo
-* [Kernel print levels (Log levels)](/05_first_kernel_module/02_log_levels/)
+Each episode has its own folder with:
 
-## SECTION 2 - Character Device Driver Foundations
+- a **README** that explains the theory, step by step, with diagrams and tables
+- **complete, buildable kernel modules** (and user-space test programs where needed)
+- a **Makefile** to build, load and unload the module on the Pi
+- a **link to the video** that walks through the code and runs it on real hardware
 
-### [6. Character Device Driver Basics](/06_character_device_driver/)
-* Allocating major/minor numbers
-* cdev_init, cdev_add
-* Manual mknod vs udev auto-creation
-* File operations overview
+The series starts from a "hello world" module and builds up to I2C/SPI drivers, the Device Tree, Regmap, DMA and a complete final project.
 
-### [7. File Operations Deep Dive](/07_file_cdev_fops/)
-* open, release, read, write
-* copy_to_user, copy_from_user
-* Using file->private_data
+### Who is this for?
 
-### [8. IOCTL Implementation](/08_ioctl/)
-* Defining IOCTL commands
-* Handling IOCTL in driver
-* User application examples
+- Embedded and Linux developers who want to move from user space into the kernel
+- Students learning operating systems and driver development
+- Anyone with a Raspberry Pi who wants to talk to hardware the way the kernel does
 
-### [9. Memory Allocation Mechanisms](/09_memory_alloc/)
-* kmalloc, kzalloc, vmalloc
-* GFP flags
-* Slab allocator overview
+**You should know:** C programming and basic Linux command-line use. No prior kernel experience is needed.
 
-### [10. Kernel Linked Lists](/10_linked_list/)
-* list_head, iterating, adding, deleting
-* Using linked lists in drivers
+---
 
-## SECTION 3 - GPIO, Interrupts, Timers
+## 🧰 Requirements
 
-### [11. GPIO Control](/11_gpio_ctrl/)
-* Request/release GPIO
-* Set/get GPIO state
+### Hardware
 
-### [12. GPIO Interrupt Handling](/12_gpio_irq/)
-* request_irq
-* IRQ numbers
-* Debouncing
-* Top-half vs bottom-half
+| Item | Used in |
+|------|---------|
+| Raspberry Pi 4 (any RAM size) | All episodes |
+| microSD card (16 GB or more) | All episodes |
+| LEDs, push buttons, resistors, breadboard | GPIO, interrupts, Device Tree GPIO |
+| BMP180 pressure/temperature sensor (I2C) | I2C, Device Tree I2C, Regmap |
+| SPI device or loopback wire (MOSI ↔ MISO) | SPI, Regmap |
 
-### [13. High Resolution Timers (hrtimer)](/13_hrtimer/)
-* One-shot, periodic timers
+> Most examples also work on other Raspberry Pi models. Addresses, overlays and DMA limits can differ, so check the notes in each episode.
 
-## SECTION 4 - I2C & SPI Drivers
+### Software
 
-### [14. I2C Subsystem Basics](/14_i2c_subsystem_basics/)
-* Linux I2C architecture
-* Client vs adapter vs driver
-* Registering an I2C driver
-* Creating a device via /sys/bus/i2c/devices
+- Raspberry Pi OS **64-bit**
+- Kernel headers that match the running kernel
+- `build-essential` (gcc, make), `device-tree-compiler` for the Device Tree episodes
+- SSH + VS Code Remote (optional, but used in the videos)
 
-### [15. BMP180 Sensor Driver (Complete Example)](/15_bmp180_i2c_sensor/)
-* Read/write registers
-* Calibration
-* Temperature & pressure reading
-* Exposing sensor values to user space
+Full setup steps: **[04 · Raspberry Pi Setup](04_raspberry_pi_setup/)**
 
-### [16. SPI Subsystem Basics](/16_spi_subsytem_basics/)
-* SPI architecture
-* Full duplex transfers
-* SPI message & transfer structs
+---
 
-## SECTION 5 - Concurrency & Synchronization
+## 🚀 Quick Start
 
-### [17. Kernel Threads (kthread)](/17_kernel_threads/)
-* Creating, running, stopping threads
-* Thread loop best practices
+On the Raspberry Pi:
 
-### [18. Wait Queues, Poll, Fasync](/18_wait_queue_poll_fasync/)
-* [Blocking/non-blocking I/O](/18_wait_queue_poll_fasync/02_wait_queue/)
-* [Implementing .poll() & select()](/18_wait_queue_poll_fasync//03_poll_select/)
-* [Async notification using fasync](/18_wait_queue_poll_fasync/04_fasync/)
+```bash
+# 1. Install the tools and kernel headers
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y raspberrypi-kernel-headers build-essential device-tree-compiler
+sudo reboot
 
-### [19. Kernel Synchronization Techniques](/19_kernel_synchronization/)
-* [Mutex](/19_kernel_synchronization/01_mutex/)
-* [Spinlock](/19_kernel_synchronization/02_spinlock/)
-* [Completion](/19_kernel_synchronization/03_completion/)
-* [When to use which](/19_kernel_synchronization/When_to_use_which/)
+# 2. Clone the repository
+git clone https://github.com/madhawapolkotuwa/linux_driver_development_with_raspberrypi.git
+cd linux_driver_development_with_raspberrypi
 
-### [20. Workqueues & Bottom Halves](/20_workqueue_and_bottom_halves/)
-* Deferred execution
-* System vs dedicated workqueues
-* Comparison with tasklets
+# 3. Build and run the first module
+cd 05_first_kernel_module/01_hello
+make
+sudo insmod hello.ko
+dmesg | tail
+sudo rmmod hello
+```
 
-## SECTION 6 - Linux Device Model & Sysfs
+Newer episodes (for example [33_dma_basics](33_dma_basics/)) use a Makefile with helper targets. You pick the example on line 1 (`project_name := ...`), then:
 
-### [21. Linux Device Model](/21_linux_device_module/)
-* Devices, drivers, buses, classes
-* Probe/remove lifecycle
-* Hotplug & Uevents (plug/unplug)
+```bash
+make          # build (output goes to build/)
+make load     # insmod
+dmesg         # check the kernel log
+make unload   # rmmod
+make clean
+```
 
-### [22. Sysfs Interface](/22_sysfs/)
-* Device attributes
-* Creating and removing sysfs files
-* Sysfs class interfaces (/sys/class/mydriver)
+> ⚠️ **Kernel code runs with full privileges.** A bug can freeze or crash the system. Use a Pi that is dedicated to development, and keep your work backed up.
 
-### [23. Debugfs for Driver Debugging](/23_debugfs/)
-* Creating debugfs entries
-* Live introspection of driver variables
-* Differences from sysfs
+---
 
-## SECTION 7 - Device Tree & Raspberry Pi Overlays
+## 🗺 Tutorial Roadmap
 
-### [24. Device Tree Introduction](/24_device_tree_intro/)
-* Why Device Tree exists
-* Structure of .dts and .dtsi
-* Status, compatible, reg, gpios
+**Legend:** ▶ video published  •  🚧 code ready, video in progress  •  🔜 planned
 
-### [25. Writing Raspberry Pi Device Tree Overlays](/25_device_tree_overlay/)
-* Overlay structure
-* Adding nodes dynamically
-* Applying overlays live
+### Section 0 · Introduction & Preparation
 
-### [26. Device Tree - GPIO Example](/26_dt_gpio/)
-* Creating a GPIO LED/button node
-* Binding to your driver
-* Reading GPIO from DT
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 1–3 | [Introduction to the Series](00_introduction/) | Series overview, tools and requirements, kernel architecture, user space vs kernel space, driver overview | [▶ Watch](https://www.youtube.com/watch?v=ST6lB8ytGTI) |
 
-### [27. Device Tree - I2C Device](/27_dt_i2c/)
-* Adding BMP180 in DT
-* Custom compatible string
-* Passing configuration via DT
+### Section 1 · Raspberry Pi Setup & Development Environment
 
-### [28. Platform Driver](/28_platform_driver/) 
-* Introduction to platform bus
-* Platform_device vs platform_driver
-* Useful for non-I2C/SPI devices
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 4 | [Raspberry Pi Setup](04_raspberry_pi_setup/) | Raspberry Pi OS 64-bit, SSH, kernel headers, directory layout | [▶ Watch](https://www.youtube.com/watch?v=K70lX9b4R1I) |
+| 5 | [First Kernel Module](05_first_kernel_module/01_hello/) | `hello.ko`, Makefile, `insmod` / `rmmod` / `modinfo` | [▶ Watch](https://www.youtube.com/watch?v=wmIiV0yABsM) |
+| 5.1 | [Kernel Log Levels](05_first_kernel_module/02_log_levels/) | `printk` levels, `pr_*` macros | [▶ Watch](https://www.youtube.com/watch?v=1evG7BnXnqk) |
 
-### [29. Pin Control & Pinmux](/29_pinmux/)
-* Pin configuration in DT
-* Alternate functions on Raspberry Pi pins
+### Section 2 · Character Device Driver Foundations
 
-### [30. OF (Open Firmware) Parsing](/30_of_parsing/)
-* Using DT helper APIs
-* Parsing strings, ints, gpios from DT
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 6 | [Character Device Driver Basics](06_character_device_driver/) | Device files, major/minor numbers, `cdev_init` / `cdev_add`, `mknod` vs udev | [▶ Part 1](https://www.youtube.com/watch?v=MZDzAPh2DhA) • [▶ Part 2](https://www.youtube.com/watch?v=9B-jT8QIVy8) |
+| 7 | [File Operations Deep Dive](07_file_cdev_fops/) | `open` / `release` / `read` / `write`, `copy_to_user`, `file->private_data` | [▶ Part 1](https://www.youtube.com/watch?v=zDhz6XhUZ9A) • [▶ Part 2](https://www.youtube.com/watch?v=UqJ1F9-83rA) |
+| 8 | [IOCTL Implementation](08_ioctl/) | Defining and handling IOCTL commands, user-space test app | [▶ Watch](https://www.youtube.com/watch?v=EvgRY-rU4jQ) |
+| 9 | [Memory Allocation](09_memory_alloc/) | `kmalloc`, `kzalloc`, `vmalloc`, GFP flags, slab allocator | [▶ Watch](https://www.youtube.com/watch?v=EOFFbRfHxlQ) |
+| 10 | [Kernel Linked Lists](10_linked_list/) | `list_head`, add / iterate / delete, lists in drivers | [▶ Watch](https://www.youtube.com/watch?v=FOJ0vXf2Qhw) |
 
-## SECTION 8 - Advanced Topics
+### Section 3 · GPIO, Interrupts & Timers
 
-### [31. Misc Device Driver](/31_misc_devices/)
-* Easiest way to expose /dev/mydevice
-* When to prefer over char device
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 11 | [GPIO Control](11_gpio_ctrl/) | Request / release GPIO, set / get state | [▶ Watch](https://www.youtube.com/watch?v=wSmjAxeJr34) |
+| 12 | [GPIO Interrupt Handling](12_gpio_irq/) | `request_irq`, IRQ numbers, debouncing, top vs bottom half | [▶ Watch](https://www.youtube.com/watch?v=hVp2e-uTYMs) |
+| 13 | [High-Resolution Timers](13_hrtimer/) | One-shot and periodic `hrtimer` | [▶ Watch](https://www.youtube.com/watch?v=tVhyrcJaXkI) |
 
-### [32. Regmap API](/32_ragmap_api/)
-* Excellent for I2C/SPI register-mapped chips
-* Reduces boilerplate
-* Cache & sync
+### Section 4 · I2C & SPI Drivers
 
-### 33. DMA Engine Basics & DMA memcpy
-* DMA vs CPU copy
-* DMA mapping APIs
-* Simple DMA example
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 14 | [I2C Subsystem Basics](14_i2c_subsystem_basics/) | I2C architecture, client / adapter / driver, registering a driver | [▶ Watch](https://www.youtube.com/watch?v=r5IYB4xjk2o) |
+| 15 | [BMP180 Sensor Driver](15_bmp180_i2c_sensor/) | Register access, calibration, temperature and pressure, user-space interface | [▶ Watch](https://www.youtube.com/watch?v=PO8QOPt3g10) |
+| 16 | [SPI Subsystem Basics](16_spi_subsytem_basics/) | SPI architecture, full-duplex transfers, `spi_message` / `spi_transfer` | [▶ Watch](https://www.youtube.com/watch?v=W7CJ3Fz--Ws) |
 
-### 34. Accessing Files from Kernel (Safely)
-* filp_open, kernel_read, kernel_write
-* Kernel warnings & limitations
-* Practical example: writing logs to SD card
+### Section 5 · Concurrency & Synchronization
 
-### 35. Memory Mapping (mmap)
-* Expose kernel buffers to user space
-* Example: custom framebuffer
-* Page faults inside driver
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 17 | [Kernel Threads](17_kernel_threads/) | Creating, running and stopping `kthread`s | [▶ Watch](https://www.youtube.com/watch?v=BBMvdqaV2F8) |
+| 18 | [Wait Queues, Poll & Fasync](18_wait_queue_poll_fasync/) | [Busy wait & wait queues](18_wait_queue_poll_fasync/02_wait_queue/), [`poll` / `select`](18_wait_queue_poll_fasync/03_poll_select/), [`fasync`](18_wait_queue_poll_fasync/04_fasync/) | [▶ 1](https://www.youtube.com/watch?v=q2r0_LYCYvc) • [▶ 2](https://www.youtube.com/watch?v=PlkS1O_GekE) • [▶ 3](https://www.youtube.com/watch?v=bR2qCrmzH-o) |
+| 19 | [Kernel Synchronization](19_kernel_synchronization/) | [Mutex](19_kernel_synchronization/01_mutex/), [spinlock](19_kernel_synchronization/02_spinlock/), [completion](19_kernel_synchronization/03_completion/), [when to use which](19_kernel_synchronization/When_to_use_which/) | [▶ 1](https://www.youtube.com/watch?v=LYRlDIB_Tlw) • [▶ 2](https://www.youtube.com/watch?v=tYRFo7ZgJxQ) • [▶ 3](https://www.youtube.com/watch?v=jaLk6viee7g) |
+| 20 | [Workqueues & Bottom Halves](20_workqueue_and_bottom_halves/) | Deferred work, system vs dedicated workqueues, tasklets | [▶ Watch](https://www.youtube.com/watch?v=tRA5ZTiCCU8) |
 
-### 36. Industrial I/O (IIO) Framework
-* When to use IIO
-* Creating an IIO device
-* Reading ADC-like data
+### Section 6 · Linux Device Model & Sysfs
 
-### 37. Sending Signals to User Space
-* Real-time signals
-* Notify app when an event occurs
-* Example: IRQ → signal to application
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 21 | [Linux Device Model](21_linux_device_module/) | Devices, drivers, buses, classes, probe / remove, uevents | [▶ Watch](https://www.youtube.com/watch?v=pB6NKmid8A4) |
+| 22 | [Sysfs Interface](22_sysfs/) | Device attributes, creating sysfs files, `/sys/class` | [▶ Watch](https://www.youtube.com/watch?v=f3SQ9qnsL3s) |
+| 23 | [Debugfs](23_debugfs/) | debugfs entries, live inspection of driver variables | [▶ Watch](https://www.youtube.com/watch?v=DcJwAmhwFGQ) |
 
-## SECTION 9 - Serial Drivers
-### 38. UART (Serial) Driver
-* UART on Raspberry Pi
-* Writing a minimal UART driver
-* Using termios from user space
+### Section 7 · Device Tree & Raspberry Pi Overlays
 
-## SECTION 10 - Final Project
-### 39. Complete Raspberry Pi Kernel Driver Project
-* A sophisticated final driver combining everything:
-* Device Tree overlay
-* Char device with IOCTL
-* Sysfs interface
-* GPIO + interrupt + poll
-* High-resolution timer
-* Optional I2C or SPI communication
-* debugfs runtime variables
-* User-space test application
+| # | Topic | What you learn | Video |
+|---|-------|----------------|-------|
+| 24 | [Device Tree Introduction](24_device_tree_intro/) | Why DT exists, `.dts` / `.dtsi`, `compatible`, `reg`, `status` | [▶ Watch](https://www.youtube.com/watch?v=_kgXgLwQymo) |
+| 25 | [Device Tree Overlays](25_device_tree_overlay/) | Overlay structure, adding nodes, applying overlays | [▶ Watch](https://www.youtube.com/watch?v=kYs5COiMf6M) |
+| 26 | [Device Tree: GPIO](26_dt_gpio/) | LED / button nodes, binding to a driver, GPIO from DT | [▶ Watch](https://www.youtube.com/watch?v=Klkup3wPgI8) |
+| 27 | [Device Tree: I2C Device](27_dt_i2c/) | BMP180 in DT, custom `compatible`, configuration from DT | [▶ Watch](https://www.youtube.com/watch?v=6cUBXAYrzRg) |
+| 28 | [Platform Driver](28_platform_driver/) | Platform bus, `platform_device` vs `platform_driver` | [▶ Watch](https://www.youtube.com/watch?v=jEQZWOrx8v0) |
+| 29 | [Pin Control & Pinmux](29_pinmux/) | Pin configuration in DT, alternate functions | [▶ Watch](https://www.youtube.com/watch?v=h9DxOG50sAk) |
+| 30 | [OF (Open Firmware) Parsing](30_of_parsing/) | DT helper APIs: strings, integers, GPIOs | [▶ Watch](https://www.youtube.com/watch?v=K1qPtZPCLPY) |
 
-### 40. Packaging & Publishing
-* Versioning
-* DKMS support
-* GitHub best practices
-* Share as a Linux kernel module package
+### Section 8 · Advanced Topics
+
+| # | Topic | What you learn | Video |
+|---|-------|----------------|--------|
+| 31 | [Misc Device Driver](31_misc_devices/) | Easiest way to create `/dev/mydevice`, misc vs char device | [▶ Watch](https://www.youtube.com/watch?v=31haM9OFkrA) |
+| 32 | [Regmap API](32_ragmap_api/) | Register maps for I2C / SPI chips, cache and sync | [▶ Watch](https://www.youtube.com/watch?v=YkmLAkPQypU) |
+| 33 | [DMA Engine Basics & DMA memcpy](33_dma_basics/) | DMA vs CPU copy, coherent vs streaming mapping, scatter-gather, swiotlb & `GFP_DMA` | [▶ Watch](https://youtu.be/9kln9WYqdVs) |
+| 34 | Accessing Files from Kernel (Safely) | `filp_open`, `kernel_read` / `kernel_write`, limitations | 🚧 Video coming soon |
+| 35 | Memory Mapping (`mmap`) | Exposing kernel buffers to user space, page faults | 🔜 Planned |
+| 36 | Industrial I/O (IIO) Framework | When to use IIO, creating an IIO device, ADC-style data | 🔜 Planned |
+| 37 | Sending Signals to User Space | Real-time signals, IRQ → signal to an application | 🔜 Planned |
+
+### Section 9 · Serial Drivers
+
+| # | Topic | What you learn | Video |
+|---|-------|----------------|--------|
+| 38 | UART (Serial) Driver | UART on the Pi, a minimal UART driver, `termios` | 🔜 Planned |
+
+### Section 10 · Final Project
+
+| # | Topic | What you learn | Video |
+|---|-------|----------------|--------|
+| 39 | Complete Raspberry Pi Driver Project | DT overlay + char device with IOCTL + sysfs + GPIO / IRQ / poll + hrtimer + I2C or SPI + debugfs + user-space test app | 🔜 Planned |
+| 40 | Packaging & Publishing | Versioning, DKMS, GitHub best practices, module packaging | 🔜 Planned |
+
+---
+
+## 📁 Repository Structure
+
+```text
+linux_driver_development_with_raspberrypi/
+├── 00_introduction/          # series overview (slides)
+├── 04_raspberry_pi_setup/    # environment setup
+├── 05_first_kernel_module/   # one folder per episode ...
+│   ├── 01_hello/
+│   └── 02_log_levels/
+├── ...
+└── 33_dma_basics/
+    ├── readme.md             # theory + step-by-step explanation
+    ├── Makefile              # build / load / unload
+    └── src/                  # kernel module sources
+```
+
+Folder numbers match the episode numbers in the roadmap.
+
+---
+
+## 📚 References
+
+- **Linux Device Drivers, 3rd Edition**: Corbet, Rubini and Kroah-Hartman ([free online](https://lwn.net/Kernel/LDD3/))
+- [The Linux kernel documentation](https://docs.kernel.org/): driver API, core API, Device Tree
+- [Bootlin Elixir](https://elixir.bootlin.com/linux/latest/source): browse and search the kernel source
+- [Raspberry Pi Linux kernel](https://github.com/raspberrypi/linux) and [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/)
+
+---
+
+## 🤝 Contributing & Feedback
+
+Found a bug, a typo, or code that doesn't build on your kernel version?
+
+- Open an [issue](https://github.com/madhawapolkotuwa/linux_driver_development_with_raspberrypi/issues) with your Pi model, `uname -r` output and the `dmesg` log
+- Pull requests with fixes are welcome
+- Questions about a specific episode? Leave a comment on the YouTube video
+
+---
+
+## ⭐ Support the Series
+
+If this series helps you, please:
+
+- ⭐ **Star** this repository
+- 🔔 **Subscribe** on [YouTube](https://youtube.com/playlist?list=PLIvrmKOVsPDEGTTmWruIiLE4WHCQ8o2UZ) for new episodes
+- 📢 Share it with someone learning embedded Linux
+
+---
+
+<div align="center">
+
+Made with ☕ and many kernel panics by **Madhawa Polkotuwa** · **MPCoding**
+
+</div>
